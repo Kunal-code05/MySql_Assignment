@@ -1,0 +1,1232 @@
+# Assignment DBT:-
+commands:-
+
+-----------------------------------------------------#Assignment 1-------------------------------------------------------------------------
+-> show databases;
+-> use kharghar;
+CREATE TABLE customers (
+CNUM INT,
+CNAME VARCHAR(20),
+CITY VARCHAR(20),
+RATING INT,
+SNUM INT
+);
+
+CREATE TABLE orders (
+ONUM INT,
+AMT DECIMAL(10,2),
+ODATE DATE,
+CNUM INT,
+SNUM INT
+);
+
+INSERT INTO customers VALUES
+(2001,'Hoffman','London',100,1001),
+(2002,'Giovanni','Rome',200,1003),
+(2003,'Liu','San Jose',200,1002),
+(2004,'Grass','Berlin',300,1002),
+(2006,'Clemens','London',100,1001),
+(2008,'Cisneros','San Jose',300,1007),
+(2007,'Pereira','Rome',100,1004);
+
+INSERT INTO orders VALUES
+(3001,18.69,'1990-10-03',2008,1007),
+(3003,767.19,'1990-10-03',2001,1001),
+(3002,1900.10,'1990-10-03',2007,1004),
+(3005,5160.45,'1990-10-03',2003,1002),
+(3006,1098.16,'1990-10-03',2008,1007),
+(3009,1713.23,'1990-10-04',2002,1003),
+(3007,75.75,'1990-10-04',2004,1002),
+(3008,4723.00,'1990-10-05',2006,1001),
+(3010,1309.95,'1990-10-06',2004,1002),
+(3011,9891.88,'1990-10-06',2006,1001);
+
+-> show tables;
+-> select * from salespeople;
+-> select * from customer;
+-> select * from oreders;
+
+---------------------# assignment 4:-----------------------------------------------------------
+
+1)->mysql> select onum,amt,odate from orders;
+2)mysql> select * from customer where snum = 1001;
+3)->select city,sname,snum,comm from salespeople;
+4)-> select rating,cname from customer where city='san jose';
+5)-> select distinct snum from orders;
+
+-------------------------------------------Exercisse : 1-------------------------------------------------------------------
+
+CREATE TABLE SEMP (
+EMPNO CHAR(4),
+EMPNAME CHAR(20),
+BASIC FLOAT,
+DEPTNO CHAR(2),
+DEPTHEAD CHAR(4)
+);
+
+CREATE TABLE SDEPT (
+DEPTNO CHAR(2),
+DEPTNAME CHAR(15)
+);
+
+
+
+INSERT INTO SDEPT VALUES ('10','Development');
+INSERT INTO SDEPT VALUES ('20','Training');
+
+INSERT INTO SEMP VALUES ('0001','SUNIL',6000,'10',NULL);
+INSERT INTO SEMP VALUES ('0002','HIREN',8000,'20',NULL);
+INSERT INTO SEMP VALUES ('0003','ALI',4000,'10','0001');
+INSERT INTO SEMP VALUES ('0004','GEORGE',6000,'20','0002');
+
+
+CREATE TABLE S (
+SNO CHAR(2),
+SNAME CHAR(20),
+STATUS INT,
+CITY CHAR(20)
+);
+
+INSERT INTO S VALUES ('S1','Smith',20,'London');
+INSERT INTO S VALUES ('S2','Jones',10,'Paris');
+INSERT INTO S VALUES ('S3','Blake',30,'Athens');
+INSERT INTO S VALUES ('S4','Clark',20,'London');
+
+CREATE TABLE P (
+PNO CHAR(2),
+PNAME CHAR(20),
+COLOR CHAR(10),
+WEIGHT INT,
+CITY CHAR(20)
+);
+
+
+INSERT INTO P VALUES ('P1','Nut','Red',12,'London');
+INSERT INTO P VALUES ('P2','Bolt','Green',14,'Paris');
+INSERT INTO P VALUES ('P3','Screw','Blue',17,'Rome');
+INSERT INTO P VALUES ('P4','Cam','Red',12,'London');
+
+
+INSERT INTO P VALUES ('P1','Nut','Red',12,'London');
+INSERT INTO P VALUES ('P2','Bolt','Green',14,'Paris');
+INSERT INTO P VALUES ('P3','Screw','Blue',17,'Rome');
+INSERT INTO P VALUES ('P4','Cam','Red',12,'London');
+
+INSERT INTO J VALUES ('J1','Sorter','Paris');
+INSERT INTO J VALUES ('J2','Display','Athens');
+INSERT INTO J VALUES ('J3','OCR','London');
+
+
+CREATE TABLE SPJ (
+SNO CHAR(2),
+PNO CHAR(2),
+JNO CHAR(2),
+QTY INT
+);
+
+
+INSERT INTO SPJ VALUES ('S1','P1','J1',200);
+INSERT INTO SPJ VALUES ('S2','P2','J2',300);
+INSERT INTO SPJ VALUES ('S3','P3','J3',400);
+
+SELECT * FROM S;
+
+SELECT SNO, SNAME FROM S;
+
+SELECT PNAME, COLOR
+FROM P
+WHERE CITY = 'London';
+
+SELECT *
+FROM S
+WHERE CITY = 'London';
+
+
+
+SELECT *
+FROM S
+WHERE CITY = 'Paris' OR CITY = 'Athens';
+
+
+
+SELECT *
+FROM J
+WHERE CITY = 'Athens';
+
+
+SELECT PNAME
+FROM P
+WHERE WEIGHT BETWEEN 12 and 14;
+
+
+SELECT *
+FROM S
+WHERE STATUS >= 20;
+
+SELECT *
+FROM S
+WHERE CITY <> 'London';
+
+SELECT CITY
+FROM S;
+
+
+SELECT DISTINCT CITY
+FROM S;
+
+SELECT PNAME, WEIGHT*1000 AS MILLIGRAMS
+FROM P;
+
+
+SELECT PNAME, WEIGHT/1000 AS KILOGRAMS
+FROM P;
+
+
+-------------------------------------------Exercise:3-------------------------------------------------------
+
+SELECT CONCAT(UPPER(LEFT(sname,1)), LOWER(SUBSTRING(sname,2))) FROM s;
+
+SELECT UPPER(sname) FROM s;
+
+SELECT LOWER(sname) FROM s;
+
+SELECT LPAD(sname,25,' ') FROM s;
+
+SELECT REPLACE(sname,'la','ro') FROM s;
+
+SELECT REPLACE(REPLACE(sname,'l','r'),'a','o') FROM s;
+
+SELECT sname, LENGTH(sname) FROM s;
+
+SELECT * FROM s WHERE SOUNDEX(sname)=SOUNDEX('BLOKE');
+
+SELECT sname,
+CASE
+WHEN status=10 THEN 'Ten'
+WHEN status=20 THEN 'Twenty'
+WHEN status=30 THEN 'Thirty'
+END
+FROM s;
+
+SELECT DAYNAME(CURDATE());
+
+
+--------------------------------------------SQL Practice Queries --------------------------------------
+
+question 1 ->
+
+mysql> select * from emp1;
++----------+------+------+
+| ename    | sal  | comm |
++----------+------+------+
+| kunal    | 5000 |  500 |
+| vidhan   | 6000 | NULL |
+| Ravindra | 7000 |  700 |
++----------+------+------+
+3 rows in set (0.00 sec)
+
+mysql> select concat(upper(left(ename,1)),lower(substring(ename,2)))from emp1;
+
++--------------------------------------------------------+
+| concat(upper(left(ename,1)),lower(substring(ename,2))) |
++--------------------------------------------------------+
+| Kunal                                                  |
+| Vidhan                                                 |
+| Ravindra                                               |
++--------------------------------------------------------+
+
+
+question 2->
+mysql> select concat(lpad('',23,'*'),ename,rpad('',22,'*'))from emp1;
+
++-------------------------------------------------------+
+| concat(lpad('',23,'*'),ename,rpad('',22,'*'))         |
++-------------------------------------------------------+
+| ***********************kunal**********************    |
+| ***********************vidhan**********************   |
+| ***********************Ravindra********************** |
++-------------------------------------------------------+
+3 rows in set (0.00 sec)
+
+question 3->
+
+
+mysql> SELECT sal,
+    -> CONCAT(
+    -> CASE FLOOR(sal/1000)
+    ->     WHEN 1 THEN 'One thousand '
+    ->     WHEN 2 THEN 'Two thousand '
+    ->     WHEN 3 THEN 'Three thousand '
+    ->     WHEN 4 THEN 'Four thousand '
+    ->     WHEN 5 THEN 'Five thousand '
+    ->     WHEN 6 THEN 'Six thousand '
+    ->     WHEN 7 THEN 'Seven thousand '
+    ->     WHEN 8 THEN 'Eight thousand '
+    ->     WHEN 9 THEN 'Nine thousand '
+    ->     ELSE ''
+    -> END,
+    -> CASE FLOOR((sal%1000)/100)
+    ->     WHEN 1 THEN 'One hundred '
+    ->     WHEN 2 THEN 'Two hundred '
+    ->     WHEN 3 THEN 'Three hundred '
+    ->     WHEN 4 THEN 'Four hundred '
+    ->     WHEN 5 THEN 'Five hundred '
+    ->     WHEN 6 THEN 'Six hundred '
+    ->     WHEN 7 THEN 'Seven hundred '
+    ->     WHEN 8 THEN 'Eight hundred '
+    ->     WHEN 9 THEN 'Nine hundred '
+    ->     ELSE ''
+    -> END
+    -> ) AS salary_in_words
+    -> FROM emp1;
++------+-----------------+
+| sal  | salary_in_words |
++------+-----------------+
+| 5000 | Five thousand   |
+| 6000 | Six thousand    |
+| 7000 | Seven thousand  |
++------+-----------------+
+3 rows in set (0.00 sec)
+
+
+
+question 4 ->
+
+mysql> SELECT REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(ename),'a',''),'e',''),'i',''),'o',''),'u','') FROM emp1;
++----------------------------------------------------------------------------------------------+
+| REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(LOWER(ename),'a',''),'e',''),'i',''),'o',''),'u','') |
++----------------------------------------------------------------------------------------------+
+| knl                                                                                          |
+| vdhn                                                                                         |
+| rvndr                                                                                        |
++----------------------------------------------------------------------------------------------+
+3 rows in set (0.00 sec)
+
+question 8->
+mysql> select adddate(sysdate(),1-3-17);
++---------------------------+
+| adddate(sysdate(),1-3-17) |
++---------------------------+
+| 2026-02-22 15:29:18       |
++---------------------------+
+1 row in set (0.00 sec)
+
+mysql> select adddate(sysdate(),'1-3-17  10:12:20');
++---------------------------------------+
+| adddate(sysdate(),'1-3-17  10:12:20') |
++---------------------------------------+
+| 2026-03-14 15:30:27                   |
++---------------------------------------+
+1 row in set, 1 warning (0.00 sec)
+
+
+  --------------------------------------------------Assignment 7 ----------------------------------------------------------------------
+
+question1 -> 1
+
+mysql> select count(*) from orders
+    -> where odate >= '1990-10-03';
+	
++----------+
+| count(*) |
++----------+
+|       10 |
++----------+
+
+
+question 2->
+
+
+
+mysql> select count(city) from customer;
+
++-------------+
+| count(city) |
++-------------+
+|           6 |
++-------------+
+
+
+question 3->
+
+mysql> select min(amt) from orders;
++----------+
+| min(amt) |
++----------+
+|    18.69 |
++----------+
+
+
+question 4->
+
+mysql> select * from customer
+    -> where cname like "G%"
+    -> order by cname
+    -> limit 1;
++------+----------+------+--------+------+
+| cnum | cname    | city | rating | snum |
++------+----------+------+--------+------+
+| 2002 | Giovanni | Rome |    200 | 1003 |
++------+----------+------+--------+------+
+
+
+question 5->
+mysql> SELECT city, MAX(rating) AS highest_rating            FROM customer GROUP BY city;
++----------+----------------+
+| city     | highest_rating |
++----------+----------------+
+| London   |            100 |
+| Rome     |            200 |
+| San Jose |            300 |
+| Berliun  |            300 |
++----------+----------------+
+
+
+question 6->
+
+e' at line 1
+mysql> SELECT odate, COUNT(DISTINCT snum) AS salespeople_count FROM orders GROUP BY odate;
++------------+-------------------+
+| odate      | salespeople_count |
++------------+-------------------+
+| 1990-10-03 |                 4 |
+| 1990-10-04 |                 2 |
+| 1990-10-05 |                 1 |
+| 1990-10-06 |                 2 |
++------------+-------------------+
+
+
+---------------------------------------------Assignment 8------------------------------------------------------------------------------
+
+question 3->
+
+mysql> select rating,cname,cnum from customer
+    -> group by rating,cname,cnum
+    -> order by rating desc;
++--------+----------+------+
+| rating | cname    | cnum |
++--------+----------+------+
+|    300 | Cisneros | 2008 |
+|    300 | Grass    | 2004 |
+|    200 | Giovanni | 2002 |
+|    200 | Liu      | 2003 |
+|    100 | Clemens  | 2006 |
+|    100 | Hoffman  | 2001 |
+|    100 | Pereira  | 2007 |
++--------+----------+------+
+
+
+question 4->
+
+
+mysql> select odate, sum(onum) from orders
+    -> group by odate
+    -> order by odate desc;
++------------+-----------+
+| odate      | sum(onum) |
++------------+-----------+
+| 1990-10-06 |      6021 |
+| 1990-10-05 |      3008 |
+| 1990-10-04 |      6016 |
+| 1990-10-03 |     15017 |
++------------+-----------+
+
+
+question 2->
+
+> select city "for the city" , sum(rating) "the higest rating is:" from customer
+    -> group by city
+    -> order by city;
++--------------+-----------------------+
+| for the city | the higest rating is: |
++--------------+-----------------------+
+| Berliun      |                   300 |
+| London       |                   200 |
+| Rome         |                   300 |
+| San Jose     |                   500 |
++--------------+-----------------------+
+
+----------------------------------------------------------------Assignment 9----------------------------------------------------------
+
+question 1->
+
+> select onum , cname from orders,customer
+    -> where orders.snum = customer.snum;
++------+----------+
+| onum | cname    |
++------+----------+
+| 3001 | Cisneros |
+| 3003 | Clemens  |
+| 3003 | Hoffman  |
+| 3002 | Pereira  |
+| 3005 | Grass    |
+| 3005 | Liu      |
+| 3006 | Cisneros |
+| 3009 | Giovanni |
+| 3007 | Grass    |
+| 3007 | Liu      |
+| 3008 | Clemens  |
+| 3008 | Hoffman  |
+| 3010 | Grass    |
+| 3010 | Liu      |
+| 3011 | Clemens  |
+| 3011 | Hoffman  |
++------+----------+
+
+
+question 3->
+
+mysql> select cname,sname,comm from salespeople,customer
+    -> where salespeople.snum = customer.snum
+    -> group by cname,sname,comm
+    -> having comm > 0.12
+    -> order by cname;
++----------+--------+------+
+| cname    | sname  | comm |
++----------+--------+------+
+| Cisneros | Rifkin | 0.15 |
+| Grass    | Serres | 0.13 |
+| Liu      | Serres | 0.13 |
++----------+--------+------+
+3 rows in set (0.00 sec)
+
+
+
+question 2->
+
+
+mysql> select sname,cname , onum from orders,customer,salespeople
+    -> where salespeople.snum = customer.snum and customer.snum=orders.snum
+    -> group by sname , cname , onum
+    -> order by sname;
++---------+----------+------+
+| sname   | cname    | onum |
++---------+----------+------+
+| Axelrod | Giovanni | 3009 |
+| Motika  | Pereira  | 3002 |
+| Peel    | Clemens  | 3003 |
+| Peel    | Clemens  | 3008 |
+| Peel    | Clemens  | 3011 |
+| Peel    | Hoffman  | 3003 |
+| Peel    | Hoffman  | 3008 |
+| Peel    | Hoffman  | 3011 |
+| Rifkin  | Cisneros | 3001 |
+| Rifkin  | Cisneros | 3006 |
+| Serres  | Grass    | 3005 |
+| Serres  | Grass    | 3007 |
+| Serres  | Grass    | 3010 |
+| Serres  | Liu      | 3005 |
+| Serres  | Liu      | 3007 |
+| Serres  | Liu      | 3010 |
++---------+----------+------+
+16 rows in set (0.00 sec)
+
+
+
+question 4->
+
+SELECT o.onum, s.sname, o.amt, (o.amt * s.comm) AS commission
+FROM orders o, salespeople s, customers c
+WHERE o.snum = s.snum
+AND o.cnum = c.cnum
+AND c.rating > 100;
+
+
+
+---------------------------------------Assignment 10 -----------------------------------------
+
+question 2->
+
+mysql> SELECT cname, city FROM customer WHERE rating = (SELECT rating FROM customer WHERE cname = 'Hoffman');
++---------+--------+
+| cname   | city   |
++---------+--------+
+| Hoffman | London |
+| Clemens | London |
+| Pereira | Rome   |
++---------+--------+
+3 rows in set (0.00 sec)
+
+
+question 1->
+ mysql> select s1.sname , s2.sname , s1.city from salespeople s1, salespeople s2
+    -> where s1.city = s2.city and s1.snum>s2.snum;
++--------+-------+--------+
+| sname  | sname | city   |
++--------+-------+--------+
+| Motika | Peel  | London |
+| Motika | Peel  | London |
++--------+-------+--------+
+2 rows in set (0.00 sec)
+
+
+-----------------Assignment 11 ------------------------------------------
+
+question 2->
+mysql> select cname , rating from customer
+    -> where cnum = any
+    -> (select cnum from orders
+    -> where amt >(select avg(amt) from orders));
++---------+--------+
+| cname   | rating |
++---------+--------+
+| Liu     |    200 |
+| Clemens |    100 |
++---------+--------+
+2 rows in set (0.00 sec)
+
+
+
+
+
+question 3->
+
+> SELECT snum, SUM(amt) AS total_amount
+    -> FROM orders
+    -> GROUP BY snum
+    -> HAVING SUM(amt) >
+    -> (
+    -> SELECT MAX(amt) FROM orders
+    -> );
++------+--------------+
+| snum | total_amount |
++------+--------------+
+| 1001 |     15382.07 |
++------+--------------+
+1 row in set (0.00 sec)
+
+
+------------------------------------------------------Exercise 4------------------------------------------------------------------------
+
+question 1->
+
+mysql> select min(status) from s;
++-------------+
+| min(status) |
++-------------+
+|          10 |
++-------------+
+1 row in set (0.00 sec)
+
+
+questin 2->
+mysql> select max(weight) from p;
++-------------+
+| max(weight) |
++-------------+
+|          20 |
++-------------+
+1 row in set (0.00 sec)
+
+
+
+question 3->
+mysql> select avg(weight) from p;
++-------------+
+| avg(weight) |
++-------------+
+|     15.0000 |
++-------------+
+1 row in set (0.00 sec)
+
+
+question 4->
+
+mysql> select PNO , QTY from spj
+    -> where PNO = (select pno from p where pname ="BOLT");
++------+------+
+| PNO  | QTY  |
++------+------+
+| P1   |  200 |
++------+------+
+1 row in set (0.00 sec)
+
+
+question 5->
+mysql> select pno, qty from spj
+    -> where pno in (select pno from p);
++------+------+
+| pno  | qty  |
++------+------+
+| P1   |  200 |
+| P2   |  300 |
+| P3   |  150 |
+| P2   |  250 |
++------+------+
+4 rows in set (0.00 sec)
+
+
+question 6->
+
+mysql> select pno , avg(qty) from spj
+    -> group by pno;
++------+----------+
+| pno  | avg(qty) |
++------+----------+
+| P1   | 200.0000 |
+| P2   | 275.0000 |
+| P3   | 150.0000 |
++------+----------+
+3 rows in set (0.00 sec)
+
+
+
+question 7->
+mysql> select pno , avg(qty) from spj
+    -> group by pno;
++------+----------+
+| pno  | avg(qty) |
++------+----------+
+| P1   | 200.0000 |
+| P2   | 275.0000 |
+| P3   | 150.0000 |
++------+----------+
+3 rows in set (0.00 sec)
+
+
+question 8->
+
+mysql> select pno , max(qty) from spj
+    -> group by pno;
++------+----------+
+| pno  | max(qty) |
++------+----------+
+| P1   |      200 |
+| P2   |      300 |
+| P3   |      150 |
++------+----------+
+3 rows in set (0.00 sec)
+
+
+question 9->
+
+
+mysql> select status , count(sname) from s
+    -> group by status;
++--------+--------------+
+| status | count(sname) |
++--------+--------------+
+|     10 |            1 |
+|     20 |            1 |
+|     30 |            1 |
++--------+--------------+
+3 rows in set (0.00 sec)
+
+
+question 10->
+
+count(*) -> count total rows in the table;
+count(status) -> count only those rows who contain values 
+				does not count null rows.
+
+question 11 ->
+
+mysql> SELECT
+    -> CASE status
+    ->     WHEN 10 THEN 'Ten'
+    ->     WHEN 20 THEN 'Twenty'
+    ->     WHEN 30 THEN 'Thirty'
+    -> END status,
+    -> COUNT(*)
+    -> FROM s
+    -> GROUP BY status;
++--------+----------+
+| status | COUNT(*) |
++--------+----------+
+| Ten    |        1 |
+| Twenty |        1 |
+| Thirty |        1 |
++--------+----------+
+3 rows in set, 1 warning (0.00 sec)
+
+
+-------------------Exercise 5----------------------------------------
+
+question 1->
+
+
+mysql> select sname , qty from s , spj
+    -> where s.sno = spj.sno ;
++-------+------+
+| sname | qty  |
++-------+------+
+| RAM   |  200 |
+| SHYAM |  300 |
+| AMIT  |  150 |
+| RAM   |  250 |
++-------+------+
+4 rows in set (0.00 sec)
+
+question 2->
+
+mysql> select pname , qty from p,spj
+    -> where p.pno = spj.pno;
++-------+------+
+| pname | qty  |
++-------+------+
+| BOLT  |  200 |
+| NUT   |  300 |
+| SCREW |  150 |
+| NUT   |  250 |
++-------+------+
+4 rows in set (0.00 sec)
+
+
+question 4->
+
+mysql> select sname , pname , jname , qty from s, p,j,spj
+    -> where s.sno = spj.sno and j.jno = spj.jno and p.pno = spj.pno ;
++-------+-------+----------+------+
+| sname | pname | jname    | qty  |
++-------+-------+----------+------+
+| RAM   | BOLT  | BRIDGE   |  200 |
+| SHYAM | NUT   | ROAD     |  300 |
+| AMIT  | SCREW | BUILDING |  150 |
+| RAM   | NUT   | BUILDING |  250 |
++-------+-------+----------+------+
+4 rows in set (0.00 sec)
+
+
+question 5->
+
+
+mysql> SELECT sname,       (SELECT pname FROM p         WHERE p.city = s.city) AS pname FROM s WHERE city IN(SELECT city FROM p);
++-------+-------+
+| sname | pname |
++-------+-------+
+| RAM   | NUT   |
+| SHYAM | BOLT  |
+| AMIT  | SCREW |
++-------+-------+
+3 rows in set (0.00 sec)
+
+question 6->
+
+
+mysql> select qty,(select pname from p
+    ->   where color="red")As partname from spj
+    -> where pno = any
+    -> (select pno from p
+    -> where color = "red");
++------+----------+
+| qty  | partname |
++------+----------+
+|  200 | BOLT     |
++------+----------+
+1 row in set (0.00 sec)
+
+
+question 7->
+
+
+mysql>
+mysql> select qty from spj
+    -> where sno in (select sno from s
+    -> where status=20)
+    -> ;
++------+
+| qty  |
++------+
+|  300 |
++------+
+1 row in set (0.00 sec)
+
+
+
+question 8->
+
+mysql> select pname , qty from p , spj
+    -> where p.pno = spj.pno all ^C
+mysql> select pname , qty from p , spj
+    -> where p.pno=spj.pno and weight > 14;
++-------+------+
+| pname | qty  |
++-------+------+
+| NUT   |  300 |
+| SCREW |  150 |
+| NUT   |  250 |
++-------+------+
+3 rows in set (0.00 sec)
+
+mysql>
+
+question 10->
+
+
+mysql> select pname , qty from p,spj
+    -> where p.pno = spj.pno and weight<15;
++-------+------+
+| pname | qty  |
++-------+------+
+| BOLT  |  200 |
++-------+------+
+1 row in set (0.00 sec)
+
+
+question 11 ->
+
+
+
+subqueries :-
+
+
+select * from emp
+where empno =
+(select empno from emp
+where empno=2);
+
+
+select sal from emp
+where empno =
+(select empno from emp
+where empno = 1);
+
+
+
+
+
+// single level subqueries
+select * from emp_simple
+where sal = 
+(select max(sal) from emp_simple);
+
+
+// mutli level subqueries
+
+
+
+
+
+
+-------------------------------------------------- Exercise 1 -PL ---------------------------------------------------------------
+
+1. Write a program that computes the perimeter and the area of a rectangle. Define
+your own values for the length and width. (Assuming that L and W are the length
+and width of the rectangle, Perimeter = 2*(L+W) and Area = L*W.
+
+
+
+delimiter //
+
+create procedure rectangle_calc(L int , W int)
+begin
+    declare Area int;
+    declare Perimeter int;
+
+    set Area = L * W;
+    set Perimeter = 2 * (L + W);
+
+    select Area as Area , Perimeter as Perimeter;
+end //
+
+delimiter ;
+
+call rectangle_calc(5,4);
+
+select * from tempp;
+
++------+-----------+
+| Area | Perimeter |
++------+-----------+
+| 20   | 18        |
++------+-----------+
+
+
+
+2. Write a program that declares an integer variable called num, assigns a value to it,
+and computes and inserts into the tempp table the value of the variable itself, its
+square, and its cube.
+
+
+
+mysql> delimiter //
+mysql> create procedure Roots()
+    -> begin
+    -> declare num int;
+    -> set num = 4;
+    -> insert into tempp values (num*num , 'Square');
+    -> end //
+	
+	
+	call Roots();
+	
+	mysql> select * from tempp;
++-------+--------+
+| value | type   |
++-------+--------+
+|    16 | Square |
++-------+--------+
+	
+
+3. Convert a temperature in Fahrenheit (F) to its equivalent in Celsius (C) and vice
+versa. The required formulae are:- C= (F-32)*5/9
+F= 9/5*C + 32
+
+create procedure temperature (F int , C int)
+    -> begin
+    -> declare Fah int;
+    -> declare Cel int;
+    -> set Fah = 9/5 * C + 32;
+    -> set Cel = (F-32)*5/9;
+    -> insert into tempp values(Fah);
+    -> insert into tempp values(Cel);
+    -> end //
+	
+	create table tempp ( value int);
+	
+	mysql> call temperature (4,3);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from tempp;
++-------+
+| value |
++-------+
+|    37 |
+|   -16 |
++-------+
+2 rows in set (0.00 sec)
+
+
+4. Convert a number of inches into yards, feet, and inches. For example, 124 inches
+equals 3 yards, 1 foot, and 4 inches.
+
+
+delimiter //
+
+create procedure convert_inches(i int)
+begin
+    declare yards int;
+    declare feet int;
+    declare inch int;
+    declare rem int;
+
+    set yards = i div 36;
+    set rem = i % 36;
+
+    set feet = rem div 12;
+    set inch = rem % 12;
+
+    select yards as Yards , feet as Feet , inch as Inches;
+end //
+
+delimiter ;
+
+call convert_inches(124);
+
+
+
++-------+------+--------+
+| Yards | Feet | Inches |
++-------+------+--------+
+|   3   |  1   |   4    |
++-------+------+--------+
+
+
+
+5. Write a program that enables a user to input an integer. The program should then
+state whether the integer is evenly divisible by 5.
+
+
+delimiter //
+
+create procedure div5(IN num int)
+begin
+    if num % 5 = 0 then
+        insert into tempp values(num);
+    end if;
+end //
+
+delimiter ;
+
+
+6. Your block should read in two real numbers and tell whether the product of the two
+numbers is equal to or greater than 100.
+
+delimiter //
+
+create procedure TwoR(num1 int , num2 int)
+begin
+    declare product int;
+    set product = num1 * num2;
+
+    if product >= 100 then
+        insert into tempp values(product);
+    end if;
+end //
+
+delimiter ;
+
+mysql> create table tempp(value int , name varchar(25));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> call TwoR(10,12);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from tempp;
++-------+-------------------+
+| value | name              |
++-------+-------------------+
+|   120 | Greater and equal |
++-------+-------------------+
+1 row in set (0.00 sec)
+
+mysql>
+
+------------------------------------------Assignment 12 ---------------------------------------------------
+
+1) Write a query that selects all customers whose ratings are equal to or greater than
+ANY of Serres’.
+
+
+mysql> select cname , rating from customer
+    -> where rating = any(select rating from customer
+    -> where rating = 100);
++---------+--------+
+| cname   | rating |
++---------+--------+
+| Hoffman |    100 |
+| Clemens |    100 |
+| Pereira |    100 |
++---------+--------+
+3 rows in set (0.01 sec)
+2) Write a query using ANY or ALL that will find all salespeople who have no
+customers located in their city.
+
+mysql> select sname , city from salespeople
+    -> where city <> ALL (select city from customer);
++---------+-----------+
+| sname   | city      |
++---------+-----------+
+| Rifkin  | Barcelona |
+| Axelrod | New York  |
++---------+-----------+
+2 rows in set (0.00 sec)
+
+3) Write a query that selects all orders for amounts greater than any for the
+customers in London.
+
+
+SELECT *
+FROM orders
+WHERE amt > ANY (
+        SELECT amt
+        FROM orders
+        WHERE cnum IN (
+                SELECT cnum
+                FROM customer
+                WHERE city = 'London'
+        )
+);
+
+
+
+
+4) Write the above query using MIN or MAX. 
+
+
+SELECT *
+FROM orders
+WHERE amt > (
+        SELECT MIN(amt)
+        FROM orders
+        WHERE cnum IN (
+                SELECT cnum
+                FROM customer
+                WHERE city = 'London'
+        )
+);
+
+-----------------------------------Assignment 13 -----------------------------------
+Remaning 
+
+
+
+----------------------Assignment – 14------------------------------------------
+
+Entering, Deleting, and Changing Field Values.
+1) Write a command that puts the following values, in their given order, into the
+salespeople table: city – San Jose, name – Blanco, comm – NULL, cnum – 1100.
+
+mysql> select * from salespeople;
++------+---------+-----------+------+
+| snum | sname   | city      | comm |
++------+---------+-----------+------+
+| 1001 | Peel    | London    | 0.12 |
+| 1002 | Serres  | San Jose  | 0.13 |
+| 1004 | Motika  | London    | 0.11 |
+| 1007 | Rifkin  | Barcelona | 0.15 |
+| 1003 | Axelrod | New York  | 0.10 |
+| 1002 | Serres  | San Jose  | 0.13 |
+| 1004 | Motika  | London    | 0.11 |
++------+---------+-----------+------+
+7 rows in set (0.00 sec)
+
+mysql> insert into salespeople (city,sname,comm,snum) values('San Jose','Blanco',NULL,1100);
+Query OK, 1 row affected (0.01 sec)
+
+
+2) Write a command that removes all orders from customer Clemens from the
+Orders table.
+
++------+----------+----------+--------+------+
+| cnum | cname    | city     | rating | snum |
++------+----------+----------+--------+------+
+| 2001 | Hoffman  | London   |    100 | 1001 |
+| 2002 | Giovanni | Rome     |    200 | 1003 |
+| 2003 | Liu      | San Jose |    200 | 1002 |
+| 2004 | Grass    | Berliun  |    300 | 1002 |
+| 2006 | Clemens  | London   |    100 | 1001 |
+| 2008 | Cisneros | San Jose |    300 | 1007 |
+| 2007 | Pereira  | Rome     |    100 | 1004 |
++------+----------+----------+--------+------+
+7 rows in set (0.00 sec)
+
+mysql> delete from customer where cname= 'clemens';
+Query OK, 1 row affected (0.01 sec)
+
+
+
+3) Write a command that increases the rating of all customers in Rome by 100.
+
+ update customer set rating = rating + 100
+    -> where city = 'Rome';
+Query OK, 2 rows affected (0.01 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> select * from customer;
++------+----------+----------+--------+------+
+| cnum | cname    | city     | rating | snum |
++------+----------+----------+--------+------+
+| 2001 | Hoffman  | London   |    100 | 1001 |
+| 2002 | Giovanni | Rome     |    300 | 1003 |
+| 2003 | Liu      | San Jose |    200 | 1002 |
+| 2004 | Grass    | Berliun  |    300 | 1002 |
+| 2008 | Cisneros | San Jose |    300 | 1007 |
+| 2007 | Pereira  | Rome     |    200 | 1004 |
++------+----------+----------+--------+------+
+6 rows in set (0.00 sec)
+
+
+4) Salesperson Serres has left the company. Assign her customers to Motika.
+mysql> update salespeople set sname = 'motika'
+    -> where sname = 'Serres';
+Query OK, 2 rows affected (0.01 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> select * from salespeople;
++------+---------+-----------+------+
+| snum | sname   | city      | comm |
++------+---------+-----------+------+
+| 1001 | Peel    | London    | 0.12 |
+| 1002 | motika  | San Jose  | 0.13 |
+| 1004 | Motika  | London    | 0.11 |
+| 1007 | Rifkin  | Barcelona | 0.15 |
+| 1003 | Axelrod | New York  | 0.10 |
+| 1002 | motika  | San Jose  | 0.13 |
+| 1004 | Motika  | London    | 0.11 |
+| 1100 | Blanco  | San Jose  | NULL |
++------+---------+-----------+------+
+8 rows in set (0.00 sec)
+
+
+---------------------------------Assignment 15------------------------------------------
